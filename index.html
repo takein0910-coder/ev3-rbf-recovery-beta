@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recover a Lost EV3 Program from .rbf — Convert .rbf to Editable .ev3</title>
+<meta name="description" content="Lost your EV3 Lab source project? rbf2ev3 converts a compiled EV3 program (.rbf) back into an editable EV3 Lab project (.ev3). ev32rbf compiles back. Python 3.8+, no dependencies.">
+<style>
+  body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; margin: 0; color: #1a1a1a; line-height: 1.6; }
+  main { max-width: 760px; margin: 0 auto; padding: 32px 20px 64px; }
+  h1 { font-size: 1.9rem; line-height: 1.25; }
+  h2 { margin-top: 2.2em; font-size: 1.25rem; }
+  .tagline { font-size: 1.1rem; color: #444; }
+  .cta { display: inline-block; background: #111; color: #fff; padding: 12px 22px; border-radius: 8px; text-decoration: none; margin: 8px 8px 8px 0; }
+  .cta.secondary { background: #fff; color: #111; border: 1px solid #111; }
+  pre { background: #f4f4f4; padding: 16px; border-radius: 8px; overflow-x: auto; font-size: 0.85rem; }
+  .price { font-size: 1.4rem; font-weight: 700; }
+  .note { background: #fff8e6; border: 1px solid #e6cf8a; padding: 14px 18px; border-radius: 8px; }
+  footer { margin-top: 3em; font-size: 0.85rem; color: #666; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Recover a lost EV3 program from the brick</h1>
+  <p class="tagline">Your EV3 brick still has the program — but EV3 Lab can't open an
+  <code>.rbf</code>, and there is no official way to turn one back into an editable project.
+  <strong>rbf2ev3</strong> converts a compiled EV3 program (<code>.rbf</code>) back into an
+  EV3 Lab project (<code>.ev3</code>) you can open, read, and edit.
+  <strong>ev32rbf</strong> compiles the other way, so you can round-trip and check your recovery.</p>
+
+  <p>
+    <a class="cta" href="issues/new?template=beta-application.yml">Apply for the beta</a>
+    <a class="cta secondary" href="#demo">See the sample conversion</a>
+  </p>
+
+  <h2 id="demo">Sample conversion</h2>
+  <p>A line-following program recovered from <code>Program.rbf</code> (excerpt of the
+  tool's plain-text view; the actual output is an editable <code>.ev3</code> project):</p>
+  <pre>program():
+    ConfigurableWhileLoop(interruptid: 1, LoopCondition.Unlimited())
+        Switch(ColorSensor.CompareReflectedLight(comparison: 4, port: 1.1, threshold: 15))
+            Case(pattern: DEFAULT*)
+                Switch(ColorSensor.CompareReflectedLight(comparison: 4, port: 1.2, threshold: 15))
+                    Case(pattern: DEFAULT*)
+                        MoveTank.Unlimited(ports: 1.B+D, speed_left: -40, speed_right: 20)
+                    Case(pattern: 0)
+                        MoveTank.Unlimited(ports: 1.B+D, speed_left: -35, speed_right: 15)</pre>
+  <p>The free demo package contains this sample pair (<code>Program.rbf</code> and the
+  recovered <code>Recovered.ev3</code>) so you can open the result in EV3 Lab yourself.</p>
+
+  <h2>What you get</h2>
+  <ul>
+    <li><code>rbf2ev3.py</code> and <code>ev32rbf.py</code> — single-file Python tools, version 2.0.0</li>
+    <li>All standard EV3 Lab block categories in our palette-covering test suite, both directions:
+      motors, all sensors, loops, switches, Wait, parallel threads, display/sound/light,
+      file access, messaging/Bluetooth, data operations, variables, data wires, My Blocks</li>
+    <li>Verified against EV3 Lab's own compiler output: every reference program converts back
+      with zero warnings, and converted projects open in EV3 Lab without errors</li>
+    <li>Python 3.8+ only — standard library, zero dependencies. Windows, macOS, Linux</li>
+    <li>English and Japanese manuals</li>
+  </ul>
+
+  <h2>Honest limitations</h2>
+  <div class="note">
+    <ul>
+      <li>Variable names, My Block names, comments, and block layout are discarded when EV3 Lab
+        compiles, so no tool can recover them. Names come back auto-generated.</li>
+      <li>If a block cannot be converted, rbf2ev3 warns you and leaves that block out,
+        converting the rest. Always read the warnings.</li>
+      <li>Converted programs have been verified against EV3 Lab on a PC, but have
+        <strong>not yet been test-run on a physical EV3 brick</strong>. Test small first, keep backups.</li>
+    </ul>
+  </div>
+
+  <h2>Price</h2>
+  <p><span class="price">US$15</span> for the bundle (both directions).
+  rbf2ev3 alone: US$10. Classroom / team license: ask us.</p>
+  <p>Compare that with rebuilding a lost program block by block — hours of work,
+  if you can remember it at all.</p>
+
+  <h2 id="waitlist">Beta testers wanted</h2>
+  <p>We are looking for up to five people who have actually lost an EV3 source project
+  and still have the <code>.rbf</code> on the brick or on disk. Beta conversion is free;
+  in return we ask what worked, what didn't, and whether the recovered program ran on your brick.</p>
+  <p><a class="cta" href="issues/new?template=beta-application.yml">Apply for the beta</a></p>
+
+  <footer>
+    LEGO®, MINDSTORMS®, and EV3 are trademarks of the LEGO Group, which does not sponsor,
+    authorize, or endorse this product. This is an unofficial tool.
+  </footer>
+</main>
+</body>
+</html>
